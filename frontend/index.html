@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ingredient Compatibility Checker</title>
+
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        padding: 40px;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    textarea, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px;
+        width: 100%;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    #result {
+        margin-top: 30px;
+        padding: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+    ul {
+        padding-left: 20px;
+    }
+</style>
+
+</head>
+<body>
+
+    <div class="container">
+
+    <h1>Ingredient Compatibility Checker</h1>
+
+    <label>Select Problem:</label>
+    <select id="condition">
+        <option value="dandruff">Dandruff</option>
+    </select>
+
+    <br><br>
+
+    <label>Paste Product Ingredients:</label>
+    <textarea id="ingredients" rows="6"></textarea>
+
+    <button onclick="analyzeProduct()">Analyze Product</button>
+
+    <div id="result"></div>
+
+</div>
+
+
+
+    <script>
+        async function analyzeProduct() {
+            const condition = document.getElementById("condition").value;
+            const ingredients = document.getElementById("ingredients").value;
+
+            const response = await fetch("http://127.0.0.1:5000/analyze", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    condition: condition,
+                    ingredients: ingredients
+                })
+            });
+
+            const data = await response.json();
+            
+            const resultDiv = document.getElementById("result");
+
+    let verdictColor = "";
+        if (data.verdict === "Suitable") verdictColor = "green";
+        else if (data.verdict === "Partially Suitable") verdictColor = "orange";
+        else verdictColor = "red";
+
+    resultDiv.innerHTML = `
+    <h3 style="color:${verdictColor}">
+        Verdict: ${data.verdict}
+    </h3>
+
+    <p><strong>Good ingredients:</strong></p>
+    <ul>
+        ${Object.entries(data.good_ingredients_found)
+        .map(([ing, reason]) => `<li><strong>${ing}</strong>: ${reason}</li>`)
+        .join("")}
+    </ul>
+
+
+    <p><strong>Bad ingredients:</strong></p>
+       
+    <ul>
+        ${Object.entries(data.bad_ingredients_found)
+        .map(([ing, reason]) => `<li><strong>${ing}</strong>: ${reason}</li>`)
+        .join("")}
+    </ul>
+
+        `;
+
+        }
+    </script>
+
+</body>
+</html>

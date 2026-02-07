@@ -1,0 +1,19 @@
+{
+  "dandruff": {
+    "good": {
+      "ketoconazole": "Antifungal agent that treats dandruff at the root cause",
+      "zinc pyrithione": "Controls dandruff-causing fungus and bacteria",
+      "salicylic acid": "Helps remove flakes by exfoliating the scalp",
+      "tea tree oil": "Has antimicrobial properties that reduce dandruff"
+    },
+    "bad": {
+      "sodium lauryl sulfate": "Harsh cleanser that can dry and irritate the scalp",
+      "sls": "Harsh surfactant that may worsen dandruff",
+      "sodium laureth sulfate": "Can strip natural oils from the scalp",
+      "sles": "May cause scalp dryness and irritation",
+      "alcohol denat": "Dries out the scalp and worsens flaking",
+      "fragrance": "Can irritate sensitive scalp",
+      "parfum": "Synthetic fragrance that may cause irritation"
+    }
+  }
+}
